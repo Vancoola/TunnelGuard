@@ -37,16 +37,14 @@ internal static class EnableCommand
         if (!rootRules.Contains(
                 "anchor \"com.apple/*\"",
                 StringComparison.Ordinal))
-        {
             throw new InvalidOperationException(
                 "Required parent anchor is missing.");
-        }
 
         var options = await ConfigurationLoader.LoadAsync();
 
         var tunnel = await VpnDetector.DetectAsync()
-            ?? throw new InvalidOperationException(
-                "No active VPN detected.");
+                     ?? throw new InvalidOperationException(
+                         "No active VPN detected.");
 
         var topology =
             await NetworkInterfaceResolver.ResolveAsync(tunnel);
@@ -77,10 +75,8 @@ internal static class EnableCommand
 
         if (!await PfFirewall.IsEnabledAsync() ||
             !await PfFirewall.HasRulesAsync())
-        {
             throw new InvalidOperationException(
                 "Unable to verify firewall activation.");
-        }
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("TunnelGuard enabled.");

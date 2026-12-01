@@ -29,10 +29,8 @@ internal static partial class ProcessLock
         if (directory.LinkTarget is not null ||
             File.GetUnixFileMode(directory.FullName) !=
             PfConstants.DirectoryMode)
-        {
             throw new InvalidOperationException(
                 "Unsafe state directory.");
-        }
 
         FileStream stream;
 
@@ -59,9 +57,7 @@ internal static partial class ProcessLock
         if (Flock(
                 stream.SafeFileHandle,
                 LockExclusive | LockNonBlocking) == 0)
-        {
             return stream;
-        }
 
         var error = Marshal.GetLastPInvokeError();
 

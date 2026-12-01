@@ -26,10 +26,8 @@ internal static class PfTokenStore
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
                 out var token))
-        {
             throw new InvalidOperationException(
                 "Invalid PF token file.");
-        }
 
         return token;
     }
@@ -58,13 +56,13 @@ internal static class PfTokenStore
                     token.ToString(CultureInfo.InvariantCulture));
 
                 stream.Write(content);
-                stream.Flush(flushToDisk: true);
+                stream.Flush(true);
             }
 
             File.Move(
                 temporaryPath,
                 PfConstants.TokenFilePath,
-                overwrite: false);
+                false);
         }
         finally
         {
@@ -72,6 +70,8 @@ internal static class PfTokenStore
         }
     }
 
-    public static void Delete() =>
+    public static void Delete()
+    {
         File.Delete(PfConstants.TokenFilePath);
+    }
 }

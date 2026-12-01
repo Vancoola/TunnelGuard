@@ -11,11 +11,9 @@ internal static class DisableCommand
         if (token is null)
         {
             if (await PfFirewall.HasRulesAsync())
-            {
                 throw new InvalidOperationException(
                     "Orphaned firewall rules detected. " +
                     "Manual recovery is required.");
-            }
 
             Console.WriteLine("TunnelGuard is already disabled.");
             return 0;

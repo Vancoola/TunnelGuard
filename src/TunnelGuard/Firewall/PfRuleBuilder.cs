@@ -21,10 +21,8 @@ internal static partial class PfRuleBuilder
 
         if (!TunnelInterfaceRegex().IsMatch(tunnel) ||
             !PhysicalInterfaceRegex().IsMatch(physical))
-        {
             throw new InvalidOperationException(
                 "Invalid network interface.");
-        }
 
         var builder = new StringBuilder(512);
 
@@ -38,16 +36,11 @@ internal static partial class PfRuleBuilder
 
         // IPv6 tunnel
         if (topology.SupportsIPv6)
-        {
             builder.AppendLine(
                 $"pass quick on {tunnel} inet6 all no state");
-        }
 
         // Trusted VPN endpoints
-        foreach (var endpoint in options.Endpoints.Distinct())
-        {
-            AppendEndpointRule(builder, physical, endpoint);
-        }
+        foreach (var endpoint in options.Endpoints.Distinct()) AppendEndpointRule(builder, physical, endpoint);
 
         // Default deny
         builder.AppendLine("block drop quick all");
