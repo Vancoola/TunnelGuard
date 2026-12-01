@@ -8,6 +8,7 @@
         <OptimizationPreference>Size</OptimizationPreference>
         <AssemblyName>tunnelguard</AssemblyName>
         <RootNamespace>TunnelGuard</RootNamespace>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
 </Project>
